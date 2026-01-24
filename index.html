@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Telegram Usernames</title>
+    <title>Offsec Usernames Store</title>
     <style>
         * {
             margin: 0;
@@ -13,27 +13,56 @@
 
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-            background: #000000;
+            background: #0a0a0f;
             color: #fff;
-            padding: 60px 20px;
+            padding: 80px 20px;
             min-height: 100vh;
             position: relative;
             overflow-x: hidden;
         }
 
+        /* Анимированный фон */
         body::before {
             content: '';
             position: fixed;
             top: 0;
             left: 0;
-            right: 0;
-            bottom: 0;
+            width: 100%;
+            height: 100%;
             background: 
-                radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 40% 20%, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
-            pointer-events: none;
+                radial-gradient(circle at 20% 50%, rgba(124, 58, 237, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(139, 92, 246, 0.12) 0%, transparent 50%);
+            animation: gradient-move 15s ease infinite;
             z-index: 0;
+        }
+
+        @keyframes gradient-move {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            33% {
+                transform: translate(30px, -30px) scale(1.1);
+            }
+            66% {
+                transform: translate(-20px, 20px) scale(0.9);
+            }
+        }
+
+        /* Сетка на фоне */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(167, 139, 250, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(167, 139, 250, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 0;
+            pointer-events: none;
         }
 
         .container {
@@ -43,408 +72,389 @@
             z-index: 1;
         }
 
-        h1 {
+        header {
             text-align: center;
-            font-size: 3.5rem;
-            margin-bottom: 70px;
-            font-weight: 800;
-            letter-spacing: -2px;
-            background: linear-gradient(135deg, #ffffff 0%, #a78bfa 50%, #6366f1 100%);
+            margin-bottom: 80px;
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff 0%, #a78bfa 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            background-clip: text;
-            text-shadow: 0 0 80px rgba(167, 139, 250, 0.5);
-            animation: glow 3s ease-in-out infinite;
-        }
-
-        @keyframes glow {
-            0%, 100% { filter: brightness(1); }
-            50% { filter: brightness(1.2); }
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 35px;
-        }
-
-        .card {
-            background: rgba(15, 15, 25, 0.6);
-            backdrop-filter: blur(20px);
-            border-radius: 24px;
-            padding: 45px 35px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            border: 1px solid rgba(167, 139, 250, 0.2);
-            cursor: pointer;
-        }
-
-        .card::before {
-            content: '';
-            position: absolute;
-            top: -2px;
-            left: -2px;
-            right: -2px;
-            bottom: -2px;
-            background: linear-gradient(45deg, #a78bfa, #6366f1, #8b5cf6, #a78bfa);
-            background-size: 300% 300%;
-            border-radius: 24px;
-            z-index: -1;
-            opacity: 0;
-            transition: opacity 0.4s ease;
-            animation: gradient-shift 4s ease infinite;
-        }
-
-        @keyframes gradient-shift {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-        }
-
-        .card::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(167, 139, 250, 0.3) 0%, transparent 70%);
-            transform: translate(-50%, -50%);
-            transition: width 0.6s ease, height 0.6s ease;
-        }
-
-        .card:hover::before {
-            opacity: 1;
-        }
-
-        .card:hover::after {
-            width: 300px;
-            height: 300px;
-        }
-
-        .card:hover {
-            transform: translateY(-10px) scale(1.02);
-            box-shadow: 
-                0 30px 60px rgba(167, 139, 250, 0.3),
-                0 0 100px rgba(99, 102, 241, 0.2),
-                inset 0 0 60px rgba(167, 139, 250, 0.1);
-        }
-
-        .icon {
-            width: 80px;
-            height: 80px;
-            margin: 0 auto 30px;
-            background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            box-shadow: 
-                0 10px 30px rgba(139, 92, 246, 0.4),
-                inset 0 -2px 10px rgba(0, 0, 0, 0.3);
-            transition: all 0.4s ease;
-        }
-
-        .icon svg {
-            width: 40px;
-            height: 40px;
-            color: #ffffff;
-            stroke-width: 2;
-        }
-
-        .card:hover .icon {
-            transform: rotateY(360deg) scale(1.1);
-            box-shadow: 
-                0 15px 40px rgba(139, 92, 246, 0.6),
-                0 0 60px rgba(99, 102, 241, 0.4);
+            letter-spacing: -3px;
         }
 
         .contact-info {
-            text-align: center;
-            font-size: 1.2rem;
-            margin-bottom: 60px;
-            color: rgba(255, 255, 255, 0.7);
-            font-weight: 500;
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.6);
         }
 
         .contact-info a {
             color: #a78bfa;
             text-decoration: none;
-            font-weight: 700;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-
-        .contact-info a::after {
-            content: '';
-            position: absolute;
-            bottom: -2px;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            background: linear-gradient(90deg, #a78bfa, #6366f1);
-            transform: scaleX(0);
-            transition: transform 0.3s ease;
+            font-weight: 600;
+            transition: color 0.2s;
         }
 
         .contact-info a:hover {
-            color: #ffffff;
-            text-shadow: 0 0 20px rgba(167, 139, 250, 0.8);
+            color: #fff;
         }
 
-        .contact-info a:hover::after {
-            transform: scaleX(1);
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
         }
 
-        .username {
-            font-size: 1.4rem;
-            font-weight: 700;
-            margin-bottom: 25px;
-            color: #ffffff;
-            word-break: break-word;
-            letter-spacing: -0.5px;
+        .card {
+            background: rgba(20, 20, 30, 0.5);
+            border: 1px solid rgba(167, 139, 250, 0.15);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
-            z-index: 1;
+            overflow: hidden;
         }
 
-        .username a {
-            color: inherit;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            position: relative;
-        }
-
-        .username a::after {
+        .card::before {
             content: '';
             position: absolute;
-            bottom: -4px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: linear-gradient(90deg, #a78bfa, #6366f1);
-            transition: width 0.3s ease;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(167, 139, 250, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
         }
 
-        .username a:hover::after {
-            width: 100%;
+        .card:hover::before {
+            opacity: 1;
+            animation: rotate-glow 3s linear infinite;
         }
 
-        .username a:hover {
-            color: #a78bfa;
-            text-shadow: 0 0 20px rgba(167, 139, 250, 0.6);
+        @keyframes rotate-glow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
 
-        .price {
-            font-size: 2.2rem;
-            font-weight: 900;
-            background: linear-gradient(135deg, #a78bfa 0%, #6366f1 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-top: 20px;
-            letter-spacing: -1px;
-            position: relative;
-            z-index: 1;
-            filter: drop-shadow(0 0 10px rgba(167, 139, 250, 0.5));
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(167, 139, 250, 0.4);
+            box-shadow: 
+                0 20px 60px rgba(167, 139, 250, 0.2),
+                0 0 0 1px rgba(167, 139, 250, 0.1);
         }
 
-        .grid-background {
-            position: fixed;
+        .card.premium {
+            background: rgba(30, 20, 40, 0.6);
+            border: 1px solid rgba(167, 139, 250, 0.3);
+        }
+
+        .card.premium::after {
+            content: '';
+            position: absolute;
             top: 0;
             left: 0;
             right: 0;
             bottom: 0;
-            background-image: 
-                linear-gradient(rgba(167, 139, 250, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(167, 139, 250, 0.03) 1px, transparent 1px);
-            background-size: 50px 50px;
-            pointer-events: none;
-            z-index: 0;
+            border-radius: 20px;
+            padding: 2px;
+            background: linear-gradient(135deg, #7c3aed, #6366f1, #a855f7, #7c3aed);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .card.premium:hover::after {
+            opacity: 1;
+            animation: border-rotate 3s linear infinite;
+        }
+
+        @keyframes border-rotate {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        .card.premium:hover {
+            transform: translateY(-12px) scale(1.03);
+            border-color: rgba(167, 139, 250, 0.6);
+            box-shadow: 
+                0 25px 70px rgba(167, 139, 250, 0.35),
+                0 0 0 1px rgba(167, 139, 250, 0.3);
+        }
+
+        .icon-wrapper {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 30px;
+            background: linear-gradient(135deg, #7c3aed, #6366f1);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .card:hover .icon-wrapper {
+            transform: rotateY(180deg) scale(1.1);
+            box-shadow: 0 10px 30px rgba(124, 58, 237, 0.5);
+        }
+
+        .icon-wrapper svg {
+            width: 32px;
+            height: 32px;
+            stroke: rgba(255, 255, 255, 0.9);
+            fill: none;
+            stroke-width: 2;
+            transition: all 0.4s ease;
+        }
+
+        .card:hover .icon-wrapper svg {
+            transform: rotateY(180deg);
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8));
+        }
+
+        .username {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+        }
+
+        .username a {
+            text-decoration: none;
+            color: #ffffff;
+            transition: color 0.2s;
+        }
+
+        .username a:hover {
+            color: #a78bfa;
+        }
+
+        .card.premium .username a {
+            background: linear-gradient(90deg, #fff, #ff4466, #a855f7, #fff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 3s linear infinite;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #ffffff;
+        }
+
+        .card.premium .price {
+            background: linear-gradient(90deg, #fff, #ff4466, #a855f7, #fff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 3s linear infinite;
         }
 
         @media (max-width: 768px) {
-            h1 {
-                font-size: 2.5rem;
-            }
-
-            .grid {
-                grid-template-columns: 1fr;
-                gap: 25px;
-            }
-
-            .card {
-                padding: 35px 25px;
-            }
+            h1 { font-size: 2.5rem; }
+            .grid { grid-template-columns: 1fr; gap: 20px; }
         }
     </style>
 </head>
 <body>
-    <div class="grid-background"></div>
     <div class="container">
-        <h1>OFFSEC USERS</h1>
-        <p class="contact-info">To buy username DM me: <a href="https://t.me/offsecdev" target="_blank">@offsecdev</a></p>
+        <header>
+            <h1>OFFSEC USERS</h1>
+            <p class="contact-info">To buy username DM me: <a href="https://t.me/offsecdev" target="_blank">@offsecdev</a></p>
+        </header>
+
         <div class="grid">
-            <div class="card">
-                <div class="icon">
-                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
+            <!-- Premium Cards (> $55) -->
+            <div class="card premium">
+                <div class="icon-wrapper">
+                    <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v2M16 3v2M4 9h16"/></svg>
                 </div>
-                <div class="username">
-                    <a href="https://t.me/offsecfounder" target="_blank">@offsecfounder</a>
-                </div>
-                <div class="price">$15</div>
+                <div class="username"><a href="https://t.me/linuxdistributor">@linuxdistributor</a></div>
+                <div class="price">$115</div>
             </div>
 
-            <div class="card">
-                <div class="icon">
-                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M21 2L11 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M21 2L15 22L11 12L1 8L21 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
+            <div class="card premium">
+                <div class="icon-wrapper">
+                    <svg viewBox="0 0 24 24"><path d="M12 2L3 7V12C3 15.55 5.99 18.88 10 19.66L12 20L14 19.66C18.01 18.88 21 15.55 21 12V7L12 2Z"/></svg>
                 </div>
-                <div class="username">
-                    <a href="https://t.me/offensivefounder" target="_blank">@offensivefounder</a>
-                </div>
-                <div class="price">$35</div>
+                <div class="username"><a href="https://t.me/systemintrusion">@systemintrusion</a></div>
+                <div class="price">$100</div>
             </div>
 
-            <div class="card">
-                <div class="icon">
-                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M12 2V22M17 5H9.5C8.57174 5 7.6815 5.36875 7.02513 6.02513C6.36875 6.6815 6 7.57174 6 8.5C6 9.42826 6.36875 10.3185 7.02513 10.9749C7.6815 11.6313 8.57174 12 9.5 12H14.5C15.4283 12 16.3185 12.3687 16.9749 13.0251C17.6313 13.6815 18 14.5717 18 15.5C18 16.4283 17.6313 17.3185 16.9749 17.9749C16.3185 18.6313 15.4283 19 14.5 19H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
+            <div class="card premium">
+                <div class="icon-wrapper">
+                    <svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/></svg>
                 </div>
-                <div class="username">
-                    <a href="https://t.me/offensecreator" target="_blank">@offensecreator</a>
-                </div>
-                <div class="price">$10</div>
+                <div class="username"><a href="https://t.me/kidsabused">@kidsabused</a></div>
+                <div class="price">$100</div>
             </div>
 
-            <div class="card">
-                <div class="icon">
-                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
+            <div class="card premium">
+                <div class="icon-wrapper">
+                    <svg viewBox="0 0 24 24"><path d="M18.36 6.64L16.95 8.05C18.1 9.2 18.81 10.79 18.81 12.54C18.81 16.3 15.76 19.35 12 19.35C8.24 19.35 5.19 16.3 5.19 12.54C5.19 10.79 5.9 9.2 7.05 8.05L5.64 6.64C4.12 8.16 3.19 10.24 3.19 12.54C3.19 17.4 7.14 21.35 12 21.35C16.86 21.35 20.81 17.4 20.81 12.54C20.81 10.24 19.88 8.16 18.36 6.64Z"/><path d="M12 2V12"/></svg>
                 </div>
-                <div class="username">
-                    <a href="https://t.me/reoffended" target="_blank">@reoffended</a>
-                </div>
-                <div class="price">$45</div>
+                <div class="username"><a href="https://t.me/abusedone">@abusedone</a></div>
+                <div class="price">$100</div>
             </div>
 
+            <div class="card premium">
+                <div class="icon-wrapper">
+                    <svg viewBox="0 0 24 24"><polygon points="12 2 15 8 22 9 17 14 18 21 12 17 6 21 7 14 2 9 9 8 12 2"/></svg>
+                </div>
+                <div class="username"><a href="https://t.me/abusivekids">@abusivekids</a></div>
+                <div class="price">$85</div>
+            </div>
+
+            <div class="card premium">
+                <div class="icon-wrapper">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                </div>
+                <div class="username"><a href="https://t.me/encryptedtraffic">@encryptedtraffic</a></div>
+                <div class="price">$85</div>
+            </div>
+
+            <div class="card premium">
+                <div class="icon-wrapper">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/><path d="M12 15v2"/></svg>
+                </div>
+                <div class="username"><a href="https://t.me/decryptedtraffic">@decryptedtraffic</a></div>
+                <div class="price">$85</div>
+            </div>
+
+            <div class="card premium">
+                <div class="icon-wrapper">
+                    <svg viewBox="0 0 24 24"><path d="M4 17L10 11L4 5"/><path d="M12 19H20"/></svg>
+                </div>
+                <div class="username"><a href="https://t.me/backendexploiter">@backendexploiter</a></div>
+                <div class="price">$75</div>
+            </div>
+
+            <div class="card premium">
+                <div class="icon-wrapper">
+                    <svg viewBox="0 0 24 24"><path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21"/><path d="M9 11C11.2091 11 13 9.20914 13 7C13 4.79086 11.2091 3 9 3C6.79086 3 5 4.79086 5 7C5 9.20914 6.79086 11 9 11Z"/><path d="M23 21V19C22.9993 18.1137 22.7044 17.2528 22.1614 16.5523C21.6184 15.8519 20.8581 15.3516 20 15.13"/><path d="M16 3.13C16.8604 3.35031 17.623 3.85071 18.1676 4.55232C18.7122 5.25392 19.0078 6.11683 19.0078 7.005C19.0078 7.89318 18.7122 8.75608 18.1676 9.45769C17.623 10.1593 16.8604 10.6597 16 10.88"/></svg>
+                </div>
+                <div class="username"><a href="https://t.me/usernamedeveloper">@usernamedeveloper</a></div>
+                <div class="price">$75</div>
+            </div>
+
+            <div class="card premium">
+                <div class="icon-wrapper">
+                    <svg viewBox="0 0 24 24"><path d="M12 2l9 4v10l-9 4-9-4V6l9-4z"/></svg>
+                </div>
+                <div class="username"><a href="https://t.me/payloadexpert">@payloadexpert</a></div>
+                <div class="price">$70</div>
+            </div>
+
+            <div class="card premium">
+                <div class="icon-wrapper">
+                    <svg viewBox="0 0 24 24"><path d="M12 2L3 7V12C3 15.55 5.99 18.88 10 19.66L12 20L14 19.66C18.01 18.88 21 15.55 21 12V7L12 2Z"/><path d="M12 8V12"/><circle cx="12" cy="15" r="0.5" fill="currentColor"/></svg>
+                </div>
+                <div class="username"><a href="https://t.me/poisonedpacket">@poisonedpacket</a></div>
+                <div class="price">$65</div>
+            </div>
+
+            <div class="card premium">
+                <div class="icon-wrapper">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                </div>
+                <div class="username"><a href="https://t.me/pureoffense">@pureoffense</a></div>
+                <div class="price">$65</div>
+            </div>
+
+            <!-- Regular Cards (≤ $55) -->
             <div class="card">
-                <div class="icon">
-                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
+                <div class="icon-wrapper">
+                    <svg viewBox="0 0 24 24"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
                 </div>
-                <div class="username">
-                    <a href="https://t.me/trueoffsec" target="_blank">@trueoffsec</a>
-                </div>
+                <div class="username"><a href="https://t.me/trueoffsec">@trueoffsec</a></div>
                 <div class="price">$50</div>
             </div>
 
             <div class="card">
-                <div class="icon">
-                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
+                <div class="icon-wrapper">
+                    <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
                 </div>
-                <div class="username">
-                    <a href="https://t.me/Thetruelibertydev" target="_blank">@Thetruelibertydev</a>
-                </div>
+                <div class="username"><a href="https://t.me/offensivelab">@offensivelab</a></div>
                 <div class="price">$45</div>
             </div>
 
             <div class="card">
-                <div class="icon">
-                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M16 21V5C16 4.46957 15.7893 3.96086 15.4142 3.58579C15.0391 3.21071 14.5304 3 14 3H10C9.46957 3 8.96086 3.21071 8.58579 3.58579C8.21071 3.96086 8 4.46957 8 5V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M4 7H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M4 11H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M4 15H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M4 19H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
+                <div class="icon-wrapper">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6V12L16 14"/></svg>
                 </div>
-                <div class="username">
-                    <a href="https://t.me/userdeveloped" target="_blank">@userdeveloped</a>
-                </div>
-                <div class="price">$20</div>
+                <div class="username"><a href="https://t.me/reoffended">@reoffended</a></div>
+                <div class="price">$45</div>
             </div>
 
             <div class="card">
-                <div class="icon">
-                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M9 11C11.2091 11 13 9.20914 13 7C13 4.79086 11.2091 3 9 3C6.79086 3 5 4.79086 5 7C5 9.20914 6.79086 11 9 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M23 21V19C22.9993 18.1137 22.7044 17.2528 22.1614 16.5523C21.6184 15.8519 20.8581 15.3516 20 15.13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M16 3.13C16.8604 3.35031 17.623 3.85071 18.1676 4.55232C18.7122 5.25392 19.0078 6.11683 19.0078 7.005C19.0078 7.89318 18.7122 8.75608 18.1676 9.45769C17.623 10.1593 16.8604 10.6597 16 10.88" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
+                <div class="icon-wrapper">
+                    <svg viewBox="0 0 24 24"><path d="M13 2L3 14H12L11 22L21 10H12L13 2Z"/></svg>
                 </div>
-                <div class="username">
-                    <a href="https://t.me/usernamedeveloper" target="_blank">@usernamedeveloper</a>
-                </div>
-                <div class="price">$75</div>
+                <div class="username"><a href="https://t.me/Thetruelibertydev">@Thetruelibertydev</a></div>
+                <div class="price">$45</div>
             </div>
 
             <div class="card">
-                <div class="icon">
-                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M12 2L3 7V12C3 15.55 5.99 18.88 10 19.66L12 20L14 19.66C18.01 18.88 21 15.55 21 12V7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M12 8V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <circle cx="12" cy="15" r="0.5" fill="currentColor"/>
-                    </svg>
+                <div class="icon-wrapper">
+                    <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                 </div>
-                <div class="username">
-                    <a href="https://t.me/poisonedpacket" target="_blank">@poisonedpacket</a>
-                </div>
-                <div class="price">$65</div>
+                <div class="username"><a href="https://t.me/poisonedtraffic">@poisonedtraffic</a></div>
+                <div class="price">$45</div>
             </div>
 
             <div class="card">
-                <div class="icon">
-                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M1 12C1 12 5 4 12 4C19 4 23 12 23 12C23 12 19 20 12 20C5 20 1 12 1 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
+                <div class="icon-wrapper">
+                    <svg viewBox="0 0 24 24"><path d="M1 12C1 12 5 4 12 4C19 4 23 12 23 12C23 12 19 20 12 20C5 20 1 12 1 12Z"/><circle cx="12" cy="12" r="3"/></svg>
                 </div>
-                <div class="username">
-                    <a href="https://t.me/trafficanalyser" target="_blank">@trafficanalyser</a>
-                </div>
+                <div class="username"><a href="https://t.me/trafficanalyser">@trafficanalyser</a></div>
                 <div class="price">$40</div>
             </div>
 
             <div class="card">
-                <div class="icon">
-                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M4 17L10 11L4 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M12 19H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
+                <div class="icon-wrapper">
+                    <svg viewBox="0 0 24 24"><path d="M21 2L11 12"/><path d="M21 2L15 22L11 12L1 8L21 2Z"/></svg>
                 </div>
-                <div class="username">
-                    <a href="https://t.me/backendexploiter" target="_blank">@backendexploiter</a>
-                </div>
-                <div class="price">$75</div>
+                <div class="username"><a href="https://t.me/offensivefounder">@offensivefounder</a></div>
+                <div class="price">$35</div>
             </div>
 
             <div class="card">
-                <div class="icon">
-                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M18.36 6.64L16.95 8.05C18.1 9.2 18.81 10.79 18.81 12.54C18.81 16.3 15.76 19.35 12 19.35C8.24 19.35 5.19 16.3 5.19 12.54C5.19 10.79 5.9 9.2 7.05 8.05L5.64 6.64C4.12 8.16 3.19 10.24 3.19 12.54C3.19 17.4 7.14 21.35 12 21.35C16.86 21.35 20.81 17.4 20.81 12.54C20.81 10.24 19.88 8.16 18.36 6.64Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M12 2V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
+                <div class="icon-wrapper">
+                    <svg viewBox="0 0 24 24"><path d="M16 21V5C16 4.46957 15.7893 3.96086 15.4142 3.58579C15.0391 3.21071 14.5304 3 14 3H10C9.46957 3 8.96086 3.21071 8.58579 3.58579C8.21071 3.96086 8 4.46957 8 5V21"/><path d="M4 7H20"/><path d="M4 11H20"/><path d="M4 15H20"/><path d="M4 19H20"/></svg>
                 </div>
-                <div class="username">
-                    <a href="https://t.me/abusedone" target="_blank">@abusiveone</a>
+                <div class="username"><a href="https://t.me/userdeveloped">@userdeveloped</a></div>
+                <div class="price">$20</div>
+            </div>
+
+            <div class="card">
+                <div class="icon-wrapper">
+                    <svg viewBox="0 0 24 24"><path d="M12 2L2 7L12 12L22 7L12 2Z"/><path d="M2 17L12 22L22 17"/><path d="M2 12L12 17L22 12"/></svg>
                 </div>
-                <div class="price">$100</div>
+                <div class="username"><a href="https://t.me/offsecfounder">@offsecfounder</a></div>
+                <div class="price">$15</div>
+            </div>
+
+            <div class="card">
+                <div class="icon-wrapper">
+                    <svg viewBox="0 0 24 24"><path d="M12 2V22M17 5H9.5C8.57174 5 7.6815 5.36875 7.02513 6.02513C6.36875 6.6815 6 7.57174 6 8.5C6 9.42826 6.36875 10.3185 7.02513 10.9749C7.6815 11.6313 8.57174 12 9.5 12H14.5C15.4283 12 16.3185 12.3687 16.9749 13.0251C17.6313 13.6815 18 14.5717 18 15.5C18 16.4283 17.6313 17.3185 16.9749 17.9749C16.3185 18.6313 15.4283 19 14.5 19H6"/></svg>
+                </div>
+                <div class="username"><a href="https://t.me/offensecreator">@offensecreator</a></div>
+                <div class="price">$10</div>
             </div>
         </div>
     </div>
